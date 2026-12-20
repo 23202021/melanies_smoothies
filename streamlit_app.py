@@ -41,12 +41,12 @@ if ingredients_list:
         st.subheader(fruit_chosen + ' Nutrition Information')
 
         search_on = session.table("smoothies.public.fruit_options") \
-    .filter(col("FRUIT_NAME") == fruit_chosen) \
-    .select(col("SEARCH_ON")).collect()[0][0]
+            .filter(col("FRUIT_NAME") == fruit_chosen) \
+            .select(col("SEARCH_ON")).collect()[0][0]
 
-     smoothiefroot_response = requests.get(
-    "https://my.smoothiefroot.com/api/fruit/" + search_on
-     )
+        smoothiefroot_response = requests.get(
+            "https://my.smoothiefroot.com/api/fruit/" + search_on
+        )
 
         sf_df = st.dataframe(
             data=smoothiefroot_response.json(),
